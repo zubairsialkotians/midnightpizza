@@ -6,7 +6,7 @@ The complete path from this folder to a live Play Store app, and how to ship upd
 
 | File | What it does for Play |
 |---|---|
-| `app.config.js` | Package `mid.night.pizza`, target/compile SDK 36 (Play's current requirement), adaptive icon, only the needed permissions (Internet, notifications, camera); ad ID, storage, overlay and microphone are blocked |
+| `app.config.js` | Package `mid.night.pizza`, target/compile SDK 36 (Play's current requirement), adaptive icon, only the needed permissions (Internet, notifications, camera, location while the app is open); ad ID, storage, overlay and microphone are blocked |
 | `eas.json` | `production` builds a signed **.aab** and bumps `versionCode` on every build; `submit` uploads to the **internal testing** track as a draft |
 | `google-services.json` | Firebase config that already includes `mid.night.pizza` (push notifications) |
 | `screens/PrivacyScreen.js` | Privacy policy inside the app (My account → Privacy policy) |
@@ -159,8 +159,11 @@ Data types to tick. For each one: **Collected: Yes, Shared: No, Processed epheme
 | Photos and videos → **Photos** | Optional (payment screenshot) | App functionality |
 | App activity → **Other user-generated content** (reviews, order notes) | Optional | App functionality |
 | Device or other IDs (push token) | Optional | App functionality |
+| Location → **Precise location** and **Approximate location** | Optional (asked at checkout) | App functionality |
 
-Leave everything else unticked: no location, contacts, analytics, crash logs or ad ID.
+Leave everything else unticked: no contacts, analytics, crash logs or ad ID.
+
+Location is only used in the foreground (while the app is open), so there is **no** background location declaration to fill in.
 
 > "Shared" means sent to a third party for *their* use. Hosting and Expo/Firebase push delivery are *service providers* acting for you, which Google doesn't count as sharing.
 

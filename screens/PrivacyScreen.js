@@ -5,7 +5,7 @@ import { useAuth } from '../components/AuthContext';
 import { APP_NAME } from '../config';
 import { colors } from '../theme';
 
-const UPDATED = '21 November 2026';
+const UPDATED = '29 November 2026';
 
 // In-app privacy policy (Play Store / App Store). Shop name and contact details come from Shop settings.
 export default function PrivacyScreen() {
@@ -31,11 +31,12 @@ export default function PrivacyScreen() {
       [
         'Push notification token: if you allow notifications, a device token from Expo / Google / Apple so we can send order updates and shop news. You can turn notifications off in your phone settings at any time.',
         'Data saved on your phone: your login session, cart and a copy of the shop menu are stored on the device so the app opens quickly. They are removed when you log out or uninstall the app.',
-        'The app does not use advertising, analytics or tracking tools, and does not access your location, contacts or microphone.',
+        'Location (optional): at checkout the app asks to use your phone\'s location. If you allow it, your current location is sent with that order so the shop can check the delivery distance and find you. It is only read while the app is open and at checkout, never in the background. If you say no, you can still order using your typed address. You can change this any time in your phone settings.',
+        'The app does not use advertising, analytics or tracking tools, and does not access your contacts or microphone.',
       ]],
     ['How we use your information',
       [
-        'To prepare, deliver and update you about your orders.',
+        'To prepare, deliver and update you about your orders, and to check that your location is within the delivery area.',
         'To contact you about an order by phone, WhatsApp or email.',
         'To manage your account, let you see past orders and reset your password.',
         'To send notifications about your orders and shop news.',
