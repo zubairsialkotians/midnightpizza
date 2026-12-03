@@ -12,6 +12,7 @@ import { CartProvider } from './components/CartContext';
 import DismissKeyboard from './components/DismissKeyboard';
 import PrintHost from './components/PrintHost';
 import { OfflineSync } from './components/OfflineOrders';
+import { RiderTracker } from './components/RiderTracker';
 import { Button } from './components/ui';
 import { APP_NAME, SHOP_KEY } from './config';
 import { colors, fonts } from './theme';
@@ -189,6 +190,7 @@ export default function App() {
               <Routes />
               <PrintHost />
               <OfflineSync />
+              <RiderTracker />
             </NavigationContainer>
           </CartProvider>
           <Toast />
